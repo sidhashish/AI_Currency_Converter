@@ -28,3 +28,5 @@ An AI-powered Currency Converter built using Python and Tkinter.
 1. Clone this repository
 
 2. Install requirements
+
+3. ## screenshot<img width="1152" height="720" alt="ai currency ss" src="https://github.com/user-attachments/assets/f4b40531-363f-491e-bddb-0e3f638acecf" />
