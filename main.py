@@ -32,25 +32,25 @@ rates = {
     "CAD": 1.37,
     "SGD": 1.35
 }
-
-# Convert Function
 def convert_currency():
     try:
         amount = float(amount_entry.get())
-        from_currency = from_combo.get()
-        to_currency = to_combo.get()
 
-        usd_amount = amount / rates[from_currency]
-        converted = usd_amount * rates[to_currency]
+        from_cur = from_combo.get()
+        to_cur = to_combo.get()
+
+        rate = rates[to_cur] / rates[from_cur]
+
+        result = amount * rate
 
         result_label.config(
-            text=f"{amount:.2f} {from_currency} = {converted:.2f} {to_currency}",
-            fg="#00ff99"
+            text=f"Result: {amount} {from_cur} = {round(result, 2)} {to_cur}"
         )
 
-    except ValueError:
-        messagebox.showerror("Error", "Please enter a valid amount.")
-
+    except Exception as e:
+        result_label.config(
+            text="Result: Error in conversion"
+        )
 
 def clear_fields():
     amount_entry.delete(0, tk.END)
@@ -149,6 +149,14 @@ clear_btn = tk.Button(
     width=20
 )
 clear_btn.pack()
+result_label = tk.Label(
+    root,
+    text="Result: ",
+    bg="#1f1f1f",
+    fg="white",
+    font=("Arial", 12, "bold")
+)
+result_label.pack(pady=10)
 # History Section
 
 history_label = tk.Label(
@@ -352,3 +360,36 @@ print("================================")
 print(" AI Currency Converter Ready ")
 print(" GitHub Project Completed ")
 print("================================")
+# Loading Animation
+
+loading_label = tk.Label(
+    root,
+    text="",
+    bg="#1f1f1f",
+    fg="orange",
+    font=("Arial", 11)
+)
+loading_label.pack(pady=5)
+
+
+def show_loading():
+    loading_label.config(
+        text="AI is processing..."
+    )
+    root.after(
+        1500,
+        lambda: loading_label.config(
+            text="Ready"
+        )
+    )
+
+
+convert_btn.config(
+    command=lambda: [
+        show_loading(),
+        safe_convert()
+    ]
+)
+# Start Application
+
+root.mainloop()
